@@ -45,13 +45,11 @@ class App(QWidget):
 
         self.evil_face = QLabel(":(")
         self.evil_face.setStyleSheet("color: white; font-size: 256px;")
-        self.evil_face.setAlignment(Qt.AlignCenter)
 
         self.error_message = QLabel(
-            "***STOP***\n\nTrojan detected!"
+            "***STOP***\n\nYour computer has detected a virus and is currently throubleshooting!\nBe patient and do not turn off your computer!\n\n0% Complete"
         )
         self.error_message.setStyleSheet("color: white; font-size: 24px;")
-        self.error_message.setAlignment(Qt.AlignCenter)
 
         inner_layout.addWidget(self.evil_face)
         inner_layout.addWidget(self.error_message)
@@ -82,7 +80,7 @@ class App(QWidget):
         self.sound.setVolume(0.5)
         self.sound.play()
 
-        for i in range(20):
+        for i in range(210):
             QTimer.singleShot(i * 100, lambda c="red": self.evil_screen.setStyleSheet(f"background-color: {c};"))
             QTimer.singleShot(i * 100 + 50, lambda c="black": self.evil_screen.setStyleSheet(f"background-color: {c};"))
         self.show_system_message()
@@ -90,7 +88,7 @@ class App(QWidget):
         QTimer.singleShot(21000, self.go_sleep)
 
     def change_message(self):
-        self.error_message.setText("DATA STOLEN!\nDELETE CLIENT!")
+        self.error_message.setText("***STOP***\n\nYour computer is collected by KalaMadu2000!\nTrojan Client has been activated!\n\n🖕 You are screwed! 🖕")
         self.evil_face.setText(">:)")
         self.evil_screen.setStyleSheet("background-color: #700000;")
         QTimer.singleShot(1000, self.blackout)
